@@ -26,7 +26,7 @@
           <Group type="102" alignment="0" attributes="0">
               <EmptySpace max="-2" attributes="0"/>
               <Group type="103" groupAlignment="0" attributes="0">
-                  <Component id="jPanel2" max="32767" attributes="0"/>
+                  <Component id="historyPanel" max="32767" attributes="0"/>
                   <Component id="equalsButton" max="32767" attributes="0"/>
                   <Group type="102" attributes="0">
                       <Group type="103" groupAlignment="0" attributes="0">
@@ -71,7 +71,7 @@
                           </Group>
                       </Group>
                       <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                      <Component id="jPanel1" max="32767" attributes="0"/>
+                      <Component id="extrasPanel" max="32767" attributes="0"/>
                   </Group>
                   <Group type="102" alignment="1" attributes="0">
                       <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
@@ -94,13 +94,13 @@
                   <Component id="hideButton" alignment="0" min="-2" pref="34" max="-2" attributes="0"/>
               </Group>
               <EmptySpace max="32767" attributes="0"/>
-              <Component id="jPanel2" min="-2" max="-2" attributes="0"/>
+              <Component id="historyPanel" min="-2" max="-2" attributes="0"/>
               <EmptySpace type="unrelated" max="-2" attributes="0"/>
               <Component id="resultLabel" min="-2" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="0" max="-2" attributes="0">
                   <Group type="102" alignment="1" attributes="0">
                       <EmptySpace min="-2" pref="7" max="-2" attributes="0"/>
-                      <Component id="jPanel1" min="-2" max="-2" attributes="0"/>
+                      <Component id="extrasPanel" min="-2" max="-2" attributes="0"/>
                   </Group>
                   <Group type="102" alignment="0" attributes="0">
                       <EmptySpace type="separate" min="-2" max="-2" attributes="0"/>
@@ -339,7 +339,7 @@
         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="hideButtonActionPerformed"/>
       </Events>
     </Component>
-    <Container class="javax.swing.JPanel" name="jPanel1">
+    <Container class="javax.swing.JPanel" name="extrasPanel">
       <AuxValues>
         <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="new calculator.RoundedPanel(&#xa;    new java.awt.Color(0x122018),&#xa;    new java.awt.Color(0x2A3A32),&#xa;    50, 1&#xa;)"/>
       </AuxValues>
@@ -351,21 +351,21 @@
                   <EmptySpace max="32767" attributes="0"/>
                   <Group type="103" groupAlignment="0" attributes="0">
                       <Group type="102" attributes="0">
-                          <Component id="divideButton7" min="-2" pref="110" max="-2" attributes="0"/>
+                          <Component id="modButton" min="-2" pref="110" max="-2" attributes="0"/>
                           <EmptySpace type="separate" max="-2" attributes="0"/>
-                          <Component id="divideButton8" min="-2" pref="110" max="-2" attributes="0"/>
+                          <Component id="pieButton" min="-2" pref="110" max="-2" attributes="0"/>
                       </Group>
                       <Group type="102" attributes="0">
-                          <Component id="divideButton5" min="-2" pref="110" max="-2" attributes="0"/>
+                          <Component id="sqrRootButton" min="-2" pref="110" max="-2" attributes="0"/>
                           <EmptySpace type="separate" max="-2" attributes="0"/>
-                          <Component id="divideButton6" min="-2" pref="110" max="-2" attributes="0"/>
+                          <Component id="commaButton" min="-2" pref="110" max="-2" attributes="0"/>
                       </Group>
                       <Group type="102" attributes="0">
-                          <Component id="divideButton3" min="-2" pref="110" max="-2" attributes="0"/>
+                          <Component id="percentButton" min="-2" pref="110" max="-2" attributes="0"/>
                           <EmptySpace type="separate" max="-2" attributes="0"/>
                           <Group type="103" groupAlignment="0" attributes="0">
-                              <Component id="divideButton4" min="-2" pref="110" max="-2" attributes="0"/>
-                              <Component id="divideButton1" min="-2" pref="110" max="-2" attributes="0"/>
+                              <Component id="periodButton" min="-2" pref="110" max="-2" attributes="0"/>
+                              <Component id="bracketRightButton" min="-2" pref="110" max="-2" attributes="0"/>
                           </Group>
                       </Group>
                   </Group>
@@ -374,7 +374,7 @@
               <Group type="103" rootIndex="1" groupAlignment="0" attributes="0">
                   <Group type="102" alignment="0" attributes="0">
                       <EmptySpace min="-2" pref="25" max="-2" attributes="0"/>
-                      <Component id="divideButton2" min="-2" pref="110" max="-2" attributes="0"/>
+                      <Component id="bracketLeftButton" min="-2" pref="110" max="-2" attributes="0"/>
                       <EmptySpace pref="147" max="32767" attributes="0"/>
                   </Group>
               </Group>
@@ -384,28 +384,28 @@
           <Group type="103" groupAlignment="0" attributes="0">
               <Group type="102" alignment="0" attributes="0">
                   <EmptySpace min="-2" pref="25" max="-2" attributes="0"/>
-                  <Component id="divideButton1" min="-2" pref="52" max="-2" attributes="0"/>
+                  <Component id="bracketRightButton" min="-2" pref="52" max="-2" attributes="0"/>
                   <EmptySpace type="unrelated" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="3" attributes="0">
-                      <Component id="divideButton4" alignment="3" min="-2" pref="52" max="-2" attributes="0"/>
-                      <Component id="divideButton3" alignment="3" min="-2" pref="52" max="-2" attributes="0"/>
+                      <Component id="periodButton" alignment="3" min="-2" pref="52" max="-2" attributes="0"/>
+                      <Component id="percentButton" alignment="3" min="-2" pref="52" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace type="separate" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="3" attributes="0">
-                      <Component id="divideButton6" alignment="3" min="-2" pref="52" max="-2" attributes="0"/>
-                      <Component id="divideButton5" alignment="3" min="-2" pref="52" max="-2" attributes="0"/>
+                      <Component id="commaButton" alignment="3" min="-2" pref="52" max="-2" attributes="0"/>
+                      <Component id="sqrRootButton" alignment="3" min="-2" pref="52" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace type="unrelated" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="3" attributes="0">
-                      <Component id="divideButton8" alignment="3" min="-2" pref="52" max="-2" attributes="0"/>
-                      <Component id="divideButton7" alignment="3" min="-2" pref="52" max="-2" attributes="0"/>
+                      <Component id="pieButton" alignment="3" min="-2" pref="52" max="-2" attributes="0"/>
+                      <Component id="modButton" alignment="3" min="-2" pref="52" max="-2" attributes="0"/>
                   </Group>
                   <EmptySpace pref="21" max="32767" attributes="0"/>
               </Group>
               <Group type="103" rootIndex="1" groupAlignment="0" attributes="0">
                   <Group type="102" alignment="0" attributes="0">
                       <EmptySpace min="-2" pref="24" max="-2" attributes="0"/>
-                      <Component id="divideButton2" min="-2" pref="52" max="-2" attributes="0"/>
+                      <Component id="bracketLeftButton" min="-2" pref="52" max="-2" attributes="0"/>
                       <EmptySpace pref="203" max="32767" attributes="0"/>
                   </Group>
               </Group>
@@ -413,7 +413,7 @@
         </DimensionLayout>
       </Layout>
       <SubComponents>
-        <Component class="javax.swing.JButton" name="divideButton1">
+        <Component class="javax.swing.JButton" name="bracketRightButton">
           <Properties>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Inter" size="19" style="1"/>
@@ -421,10 +421,10 @@
             <Property name="text" type="java.lang.String" value=")"/>
           </Properties>
           <Events>
-            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="divideButton1ActionPerformed"/>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="bracketRightButtonActionPerformed"/>
           </Events>
         </Component>
-        <Component class="javax.swing.JButton" name="divideButton2">
+        <Component class="javax.swing.JButton" name="bracketLeftButton">
           <Properties>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Inter" size="19" style="1"/>
@@ -432,10 +432,10 @@
             <Property name="text" type="java.lang.String" value="("/>
           </Properties>
           <Events>
-            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="divideButton2ActionPerformed"/>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="bracketLeftButtonActionPerformed"/>
           </Events>
         </Component>
-        <Component class="javax.swing.JButton" name="divideButton3">
+        <Component class="javax.swing.JButton" name="percentButton">
           <Properties>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Inter" size="19" style="1"/>
@@ -443,10 +443,10 @@
             <Property name="text" type="java.lang.String" value="%"/>
           </Properties>
           <Events>
-            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="divideButton3ActionPerformed"/>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="percentButtonActionPerformed"/>
           </Events>
         </Component>
-        <Component class="javax.swing.JButton" name="divideButton4">
+        <Component class="javax.swing.JButton" name="periodButton">
           <Properties>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Inter" size="19" style="1"/>
@@ -454,10 +454,10 @@
             <Property name="text" type="java.lang.String" value="."/>
           </Properties>
           <Events>
-            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="divideButton4ActionPerformed"/>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="periodButtonActionPerformed"/>
           </Events>
         </Component>
-        <Component class="javax.swing.JButton" name="divideButton5">
+        <Component class="javax.swing.JButton" name="sqrRootButton">
           <Properties>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Inter" size="19" style="1"/>
@@ -465,10 +465,10 @@
             <Property name="text" type="java.lang.String" value="&#x221a;"/>
           </Properties>
           <Events>
-            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="divideButton5ActionPerformed"/>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="sqrRootButtonActionPerformed"/>
           </Events>
         </Component>
-        <Component class="javax.swing.JButton" name="divideButton6">
+        <Component class="javax.swing.JButton" name="commaButton">
           <Properties>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Inter" size="19" style="1"/>
@@ -476,10 +476,10 @@
             <Property name="text" type="java.lang.String" value=","/>
           </Properties>
           <Events>
-            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="divideButton6ActionPerformed"/>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="commaButtonActionPerformed"/>
           </Events>
         </Component>
-        <Component class="javax.swing.JButton" name="divideButton7">
+        <Component class="javax.swing.JButton" name="modButton">
           <Properties>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Inter" size="19" style="1"/>
@@ -487,10 +487,10 @@
             <Property name="text" type="java.lang.String" value="mod"/>
           </Properties>
           <Events>
-            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="divideButton7ActionPerformed"/>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="modButtonActionPerformed"/>
           </Events>
         </Component>
-        <Component class="javax.swing.JButton" name="divideButton8">
+        <Component class="javax.swing.JButton" name="pieButton">
           <Properties>
             <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
               <Font name="Inter" size="19" style="1"/>
@@ -498,12 +498,12 @@
             <Property name="text" type="java.lang.String" value="&#x3c0; "/>
           </Properties>
           <Events>
-            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="divideButton8ActionPerformed"/>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="pieButtonActionPerformed"/>
           </Events>
         </Component>
       </SubComponents>
     </Container>
-    <Container class="javax.swing.JPanel" name="jPanel2">
+    <Container class="javax.swing.JPanel" name="historyPanel">
       <AuxValues>
         <AuxValue name="JavaCodeGenerator_CreateCodeCustom" type="java.lang.String" value="new calculator.RoundedPanel(&#xa;    new java.awt.Color(0x122018),&#xa;    new java.awt.Color(0x2A3A32),&#xa;    50, 1&#xa;)"/>
       </AuxValues>
