@@ -5,6 +5,7 @@
 package calculator;
 
 import com.formdev.flatlaf.FlatDarkLaf;
+import com.formdev.flatlaf.FlatLaf;
 import javax.swing.UIManager;
 import views.mainView;
 
@@ -21,6 +22,8 @@ public class calculator {
         int borderRadius = 20;
         try {
            // This is the only line you need for the theme
+           FlatLaf.registerCustomDefaultsSource("calculator");
+           
            UIManager.put("Button.arc", borderRadius);
            UIManager.put("Component.arc", borderRadius);       // Controls TextFields, ComboBoxes, Spinne
            UIManager.put("CheckBox.arc", borderRadius);// Subtle rounding for checkboxes
