@@ -73,6 +73,11 @@ public class mainView extends javax.swing.JFrame {
         divideButton6 = new javax.swing.JButton();
         divideButton7 = new javax.swing.JButton();
         divideButton8 = new javax.swing.JButton();
+        jPanel2 = new calculator.RoundedPanel(
+            new java.awt.Color(0x122018),
+            new java.awt.Color(0x2A3A32),
+            50, 1
+        );
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -165,19 +170,19 @@ public class mainView extends javax.swing.JFrame {
         divideButton4.addActionListener(this::divideButton4ActionPerformed);
 
         divideButton5.setFont(new java.awt.Font("Inter", 1, 19)); // NOI18N
-        divideButton5.setText("1?");
+        divideButton5.setText("√");
         divideButton5.addActionListener(this::divideButton5ActionPerformed);
 
         divideButton6.setFont(new java.awt.Font("Inter", 1, 19)); // NOI18N
-        divideButton6.setText("2?");
+        divideButton6.setText(",");
         divideButton6.addActionListener(this::divideButton6ActionPerformed);
 
         divideButton7.setFont(new java.awt.Font("Inter", 1, 19)); // NOI18N
-        divideButton7.setText("3?");
+        divideButton7.setText("mod");
         divideButton7.addActionListener(this::divideButton7ActionPerformed);
 
         divideButton8.setFont(new java.awt.Font("Inter", 1, 19)); // NOI18N
-        divideButton8.setText("4?");
+        divideButton8.setText("π ");
         divideButton8.addActionListener(this::divideButton8ActionPerformed);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -185,7 +190,7 @@ public class mainView extends javax.swing.JFrame {
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addContainerGap(26, Short.MAX_VALUE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addComponent(divideButton7, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -233,6 +238,17 @@ public class mainView extends javax.swing.JFrame {
                     .addContainerGap(203, Short.MAX_VALUE)))
         );
 
+        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
+        jPanel2.setLayout(jPanel2Layout);
+        jPanel2Layout.setHorizontalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 788, Short.MAX_VALUE)
+        );
+        jPanel2Layout.setVerticalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 180, Short.MAX_VALUE)
+        );
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -240,6 +256,7 @@ public class mainView extends javax.swing.JFrame {
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(equalsButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -293,6 +310,8 @@ public class mainView extends javax.swing.JFrame {
                     .addComponent(closeButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(hideButton, javax.swing.GroupLayout.PREFERRED_SIZE, 34, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(resultLabel)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
@@ -513,6 +532,7 @@ public class mainView extends javax.swing.JFrame {
     private javax.swing.JButton equalsButton;
     private javax.swing.JButton hideButton;
     private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel2;
     private javax.swing.JButton minusButton;
     private javax.swing.JButton multiplyButton;
     private javax.swing.JLabel resultLabel;
