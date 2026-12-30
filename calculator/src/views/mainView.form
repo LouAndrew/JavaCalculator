@@ -420,9 +420,6 @@
             </Property>
             <Property name="text" type="java.lang.String" value=")"/>
           </Properties>
-          <Events>
-            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="bracketRightButtonActionPerformed"/>
-          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="bracketLeftButton">
           <Properties>
@@ -431,9 +428,6 @@
             </Property>
             <Property name="text" type="java.lang.String" value="("/>
           </Properties>
-          <Events>
-            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="bracketLeftButtonActionPerformed"/>
-          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="percentButton">
           <Properties>
@@ -442,9 +436,6 @@
             </Property>
             <Property name="text" type="java.lang.String" value="%"/>
           </Properties>
-          <Events>
-            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="percentButtonActionPerformed"/>
-          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="periodButton">
           <Properties>
@@ -453,9 +444,6 @@
             </Property>
             <Property name="text" type="java.lang.String" value="."/>
           </Properties>
-          <Events>
-            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="periodButtonActionPerformed"/>
-          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="sqrRootButton">
           <Properties>
@@ -464,9 +452,6 @@
             </Property>
             <Property name="text" type="java.lang.String" value="&#x221a;"/>
           </Properties>
-          <Events>
-            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="sqrRootButtonActionPerformed"/>
-          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="commaButton">
           <Properties>
@@ -475,9 +460,6 @@
             </Property>
             <Property name="text" type="java.lang.String" value=","/>
           </Properties>
-          <Events>
-            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="commaButtonActionPerformed"/>
-          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="modButton">
           <Properties>
@@ -486,9 +468,6 @@
             </Property>
             <Property name="text" type="java.lang.String" value="mod"/>
           </Properties>
-          <Events>
-            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="modButtonActionPerformed"/>
-          </Events>
         </Component>
         <Component class="javax.swing.JButton" name="pieButton">
           <Properties>
@@ -497,9 +476,6 @@
             </Property>
             <Property name="text" type="java.lang.String" value="&#x3c0; "/>
           </Properties>
-          <Events>
-            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="pieButtonActionPerformed"/>
-          </Events>
         </Component>
       </SubComponents>
     </Container>

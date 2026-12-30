@@ -32,6 +32,7 @@ public class mainView extends javax.swing.JFrame {
     private double number1;
     private double number2;
     private double result;
+    private String keysPressed;
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -155,35 +156,27 @@ public class mainView extends javax.swing.JFrame {
 
         bracketRightButton.setFont(new java.awt.Font("Inter", 1, 19)); // NOI18N
         bracketRightButton.setText(")");
-        bracketRightButton.addActionListener(this::bracketRightButtonActionPerformed);
 
         bracketLeftButton.setFont(new java.awt.Font("Inter", 1, 19)); // NOI18N
         bracketLeftButton.setText("(");
-        bracketLeftButton.addActionListener(this::bracketLeftButtonActionPerformed);
 
         percentButton.setFont(new java.awt.Font("Inter", 1, 19)); // NOI18N
         percentButton.setText("%");
-        percentButton.addActionListener(this::percentButtonActionPerformed);
 
         periodButton.setFont(new java.awt.Font("Inter", 1, 19)); // NOI18N
         periodButton.setText(".");
-        periodButton.addActionListener(this::periodButtonActionPerformed);
 
         sqrRootButton.setFont(new java.awt.Font("Inter", 1, 19)); // NOI18N
         sqrRootButton.setText("√");
-        sqrRootButton.addActionListener(this::sqrRootButtonActionPerformed);
 
         commaButton.setFont(new java.awt.Font("Inter", 1, 19)); // NOI18N
         commaButton.setText(",");
-        commaButton.addActionListener(this::commaButtonActionPerformed);
 
         modButton.setFont(new java.awt.Font("Inter", 1, 19)); // NOI18N
         modButton.setText("mod");
-        modButton.addActionListener(this::modButtonActionPerformed);
 
         pieButton.setFont(new java.awt.Font("Inter", 1, 19)); // NOI18N
         pieButton.setText("π ");
-        pieButton.addActionListener(this::pieButtonActionPerformed);
 
         javax.swing.GroupLayout extrasPanelLayout = new javax.swing.GroupLayout(extrasPanel);
         extrasPanel.setLayout(extrasPanelLayout);
@@ -415,39 +408,36 @@ public class mainView extends javax.swing.JFrame {
         this.setExtendedState(JFrame.ICONIFIED);
     }//GEN-LAST:event_hideButtonActionPerformed
 
-    private void bracketRightButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bracketRightButtonActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_bracketRightButtonActionPerformed
+    private void collectKeysPressed(char value){
+        char symb[] = {'-','+','/','*'};
+        boolean got_symb = false;
+        int first_num;
+        int second_num;
+        char current_symb;
+        
+        for(int i = 0;i<symb.length;i++){
+            if(){
+                
+            }
+        }
+        
+        if(!got_symb){
+            first_num = 
+        }
+        
+        for(char c : symb){
+            if(value == c){
+                current_symb = value;
+                got_symb = true;
+            }
+        }
 
-    private void bracketLeftButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bracketLeftButtonActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_bracketLeftButtonActionPerformed
-
-    private void percentButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_percentButtonActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_percentButtonActionPerformed
-
-    private void periodButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_periodButtonActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_periodButtonActionPerformed
-
-    private void sqrRootButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_sqrRootButtonActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_sqrRootButtonActionPerformed
-
-    private void commaButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_commaButtonActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_commaButtonActionPerformed
-
-    private void modButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_modButtonActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_modButtonActionPerformed
-
-    private void pieButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_pieButtonActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_pieButtonActionPerformed
-
+        
+        keysPressed+=value;
+    }
+    
     private void insertValue(char value) {
+        collectKeysPressed(value);
         String text = resultLabel.getText();
 
         if (value == '.') {
@@ -463,6 +453,7 @@ public class mainView extends javax.swing.JFrame {
         }
     }
     private void insertSymbol(char symbol) {
+        collectKeysPressed(symbol);
         try {
             number1 = Double.parseDouble(resultLabel.getText());
         } catch (NumberFormatException e) {
