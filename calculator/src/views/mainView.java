@@ -376,7 +376,8 @@ public class mainView extends javax.swing.JFrame {
         String num2 = getValues()[1];
         String cha = getValues()[2];
         calculate(Double.parseDouble(num1),Double.parseDouble(num2),cha.charAt(0));
-        resultLabel.setText(formatValue(BigDecimal.valueOf(result)));
+        resultLabel.setText(""+result);
+//        resultLabel.setText(formatValue(BigDecimal.valueOf(result)));
         first_num = ""+result;
         second_num = "";
     }//GEN-LAST:event_equalsButtonActionPerformed
@@ -456,9 +457,13 @@ public class mainView extends javax.swing.JFrame {
                     first_num += value;
                 } else {
                     resultLabel.setText(
-                            String.valueOf(
-                            formatValue(BigDecimal.valueOf(Double.parseDouble(text+value))))
+                            String.valueOf(text+value)
                         );
+                    first_num += value;
+//                    resultLabel.setText(
+//                            String.valueOf(
+//                            formatValue(BigDecimal.valueOf(Double.parseDouble(text+value))))
+//                        );
                         //first_num += value;
                 }
             }else if(i == 3 && got_symb){
@@ -468,9 +473,12 @@ public class mainView extends javax.swing.JFrame {
                     second_num += value;
                 } else {
                     resultLabel.setText(
-                            String.valueOf(
-                            formatValue(BigDecimal.valueOf(Double.parseDouble(text+value))))
+                            String.valueOf(text+value)
                         );
+//                    resultLabel.setText(
+//                            String.valueOf(
+//                            formatValue(BigDecimal.valueOf(Double.parseDouble(text+value))))
+//                        );
                     second_num += value;
                 }
             }
