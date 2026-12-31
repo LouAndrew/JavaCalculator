@@ -24,20 +24,17 @@ public class mainView extends javax.swing.JFrame {
     public mainView() {
         setUndecorated(true);
         this.setLocation(400, 50);
+        setResizable(false);
         moveWindow(this);
         initComponents();
     }
     
     private String first_num = "";
     private String second_num = "";
-    private char current_symb;
     private boolean got_symb = false;
 
     private char operator;
-    private double number1;
-    private double number2;
     private double result;
-    private String keysPressed;
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -357,6 +354,10 @@ public class mainView extends javax.swing.JFrame {
 
     private void clearButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_clearButtonActionPerformed
         resultLabel.setText("0");
+        first_num = "";
+        second_num = "";
+        got_symb = false;
+        operator = '\0';
     }//GEN-LAST:event_clearButtonActionPerformed
 
     private void button9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_button9ActionPerformed
@@ -368,10 +369,12 @@ public class mainView extends javax.swing.JFrame {
     }//GEN-LAST:event_button2ActionPerformed
 
     private void equalsButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_equalsButtonActionPerformed
-        number2 = Double.parseDouble(resultLabel.getText());
         String num1 = getValues()[0];
+        System.out.println(num1);
         String num2 = getValues()[1];
-        String cha = getValues()[3];
+        System.out.println(num2);
+        String cha = getValues()[2];
+        System.out.println(cha);
         calculate(Double.parseDouble(num1),Double.parseDouble(num2),cha.charAt(0));
         resultLabel.setText(""+result);
     }//GEN-LAST:event_equalsButtonActionPerformed
@@ -434,7 +437,6 @@ public class mainView extends javax.swing.JFrame {
         
         for(char c : symb){
             if(value == c){
-                current_symb = value;
                 operator = value;
                 resultLabel.setText(text + value);
                 got_symb = true;
@@ -448,22 +450,18 @@ public class mainView extends javax.swing.JFrame {
                     resultLabel.setText("");
                     resultLabel.setText(String.valueOf(value));  // replace the leading 0
                     first_num += value;
-                    System.out.println("first num01");
                 } else {
                     resultLabel.setText(text + value);
                     first_num += value;
-                    System.out.println("first num011");
                 }
             }else if(i == 3 && got_symb){
                 if (text.equals("00") || text.equals("0")) {
                     resultLabel.setText("");
                     resultLabel.setText(String.valueOf(value));  // replace the leading 0
                     second_num += value;
-                    System.out.println("first num02");
                 } else {
                     resultLabel.setText(text + value);
                     second_num += value;
-                    System.out.println("first num022");
                 }
             }
         }
