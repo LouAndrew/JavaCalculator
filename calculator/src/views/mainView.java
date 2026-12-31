@@ -27,6 +27,10 @@ public class mainView extends javax.swing.JFrame {
         moveWindow(this);
         initComponents();
     }
+    
+    private String first_num = "";
+    private String second_num = "";
+    private char current_symb;
 
     private char operator;
     private double number1;
@@ -343,61 +347,64 @@ public class mainView extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void button8ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_button8ActionPerformed
-        insertValue('8');
+        collectKeysPressed('8');
     }//GEN-LAST:event_button8ActionPerformed
 
     private void button5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_button5ActionPerformed
-        insertValue('5');
+        collectKeysPressed('5');
     }//GEN-LAST:event_button5ActionPerformed
 
     private void clearButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_clearButtonActionPerformed
-        resultLabel.setText("00");
+        resultLabel.setText("0");
     }//GEN-LAST:event_clearButtonActionPerformed
 
     private void button9ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_button9ActionPerformed
-        insertValue('9');
+        collectKeysPressed('9');
     }//GEN-LAST:event_button9ActionPerformed
 
     private void button2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_button2ActionPerformed
-        insertValue('2');
+        collectKeysPressed('2');
     }//GEN-LAST:event_button2ActionPerformed
 
     private void equalsButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_equalsButtonActionPerformed
         number2 = Double.parseDouble(resultLabel.getText());
-        calculate(number1,number2,operator);
+        String num1 = getValues()[0];
+        String num2 = getValues()[1];
+        String cha = getValues()[3];
+        calculate(Double.parseDouble(num1),Double.parseDouble(num2),cha.charAt(0));
         resultLabel.setText(""+result);
     }//GEN-LAST:event_equalsButtonActionPerformed
 
     private void button3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_button3ActionPerformed
-        insertValue('3');
+        collectKeysPressed('3');
     }//GEN-LAST:event_button3ActionPerformed
 
     private void button6ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_button6ActionPerformed
-        insertValue('6');
+        collectKeysPressed('6');
     }//GEN-LAST:event_button6ActionPerformed
 
     private void divideButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_divideButtonActionPerformed
-        insertSymbol('/');
+        collectKeysPressed('/');
     }//GEN-LAST:event_divideButtonActionPerformed
 
     private void addButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_addButtonActionPerformed
-        insertSymbol('+');
+        collectKeysPressed('+');
     }//GEN-LAST:event_addButtonActionPerformed
 
     private void multiplyButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_multiplyButtonActionPerformed
-        insertSymbol('*');
+        collectKeysPressed('*');
     }//GEN-LAST:event_multiplyButtonActionPerformed
 
     private void minusButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_minusButtonActionPerformed
-        insertSymbol('-');
+        collectKeysPressed('-');
     }//GEN-LAST:event_minusButtonActionPerformed
 
     private void button0ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_button0ActionPerformed
-        insertValue('0');
+        collectKeysPressed('0');
     }//GEN-LAST:event_button0ActionPerformed
 
     private void button1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_button1ActionPerformed
-        insertValue('1');
+        collectKeysPressed('1');
     }//GEN-LAST:event_button1ActionPerformed
 
     private void closeButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_closeButtonActionPerformed
@@ -408,16 +415,28 @@ public class mainView extends javax.swing.JFrame {
         this.setExtendedState(JFrame.ICONIFIED);
     }//GEN-LAST:event_hideButtonActionPerformed
 
+    private String[] getValues(){
+        String values[] = {first_num,second_num,""+operator};
+        return values;
+    }
+    
     private void collectKeysPressed(char value){
+        String text = resultLabel.getText();
+        
+        if (value == '.') {
+            if (text.contains(".")) return;              // block 1.2.3
+            resultLabel.setText(text.isEmpty() || text.equals("0") ? "0." : text + ".");
+            return;
+        }
+        
         char symb[] = {'-','+','/','*'};
         boolean got_symb = false;
-        String first_num = "";
-        String second_num = "";
-        char current_symb;
         
         for(char c : symb){
             if(value == c){
                 current_symb = value;
+                operator = value;
+                resultLabel.setText(text + value);
                 got_symb = true;
                 return;
             }
@@ -425,39 +444,27 @@ public class mainView extends javax.swing.JFrame {
         
         for(int i = 0;i<symb.length;i++){
             if(i == 3 && !got_symb){
+                if (text.equals("00") || text.equals("0")) {
+                    resultLabel.setText(String.valueOf(value));  // replace the leading 0
+                    first_num += value;
+                } else {
+                    first_num += value;
+                    resultLabel.setText(text + value);
+                }
                 first_num += value;
+                resultLabel.setText(text + value);
             }else if(i == 3 && got_symb){
-                second_num += value;
+                if (text.equals("00") || text.equals("0")) {
+                    resultLabel.setText(String.valueOf(value));  // replace the leading 0
+                    second_num += value;
+                } else {
+                    second_num += value;
+                    resultLabel.setText(text + value);
+                }
             }
         }
     }
     
-    private void insertValue(char value) {
-        collectKeysPressed(value);
-        String text = resultLabel.getText();
-
-        if (value == '.') {
-            if (text.contains(".")) return;              // block 1.2.3
-            resultLabel.setText(text.isEmpty() || text.equals("0") ? "0." : text + ".");
-            return;
-        }
-
-        if (text.equals("00") || text.equals("0")) {
-            resultLabel.setText(String.valueOf(value));  // replace the leading 0
-        } else {
-            resultLabel.setText(text + value);
-        }
-    }
-    private void insertSymbol(char symbol) {
-        collectKeysPressed(symbol);
-        try {
-            number1 = Double.parseDouble(resultLabel.getText());
-        } catch (NumberFormatException e) {
-            return;                                      // nothing valid to operate on
-        }
-        this.operator = symbol;
-        resultLabel.setText("0");                        // ready for the second number
-    }
     private void calculate(double num1, double num2, char sym) {
         switch (sym) {
             case '+' -> result = num1 + num2;
