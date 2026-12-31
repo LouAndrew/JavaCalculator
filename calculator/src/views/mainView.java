@@ -411,29 +411,25 @@ public class mainView extends javax.swing.JFrame {
     private void collectKeysPressed(char value){
         char symb[] = {'-','+','/','*'};
         boolean got_symb = false;
-        int first_num;
-        int second_num;
+        String first_num = "";
+        String second_num = "";
         char current_symb;
-        
-        for(int i = 0;i<symb.length;i++){
-            if(){
-                
-            }
-        }
-        
-        if(!got_symb){
-            first_num = 
-        }
         
         for(char c : symb){
             if(value == c){
                 current_symb = value;
                 got_symb = true;
+                return;
             }
         }
-
         
-        keysPressed+=value;
+        for(int i = 0;i<symb.length;i++){
+            if(i == 3 && !got_symb){
+                first_num += value;
+            }else if(i == 3 && got_symb){
+                second_num += value;
+            }
+        }
     }
     
     private void insertValue(char value) {
