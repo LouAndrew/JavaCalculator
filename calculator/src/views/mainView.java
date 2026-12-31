@@ -31,6 +31,7 @@ public class mainView extends javax.swing.JFrame {
     private String first_num = "";
     private String second_num = "";
     private char current_symb;
+    private boolean got_symb = false;
 
     private char operator;
     private double number1;
@@ -430,7 +431,6 @@ public class mainView extends javax.swing.JFrame {
         }
         
         char symb[] = {'-','+','/','*'};
-        boolean got_symb = false;
         
         for(char c : symb){
             if(value == c){
@@ -441,25 +441,29 @@ public class mainView extends javax.swing.JFrame {
                 return;
             }
         }
-        
+        System.out.println(got_symb);
         for(int i = 0;i<symb.length;i++){
             if(i == 3 && !got_symb){
                 if (text.equals("00") || text.equals("0")) {
+                    resultLabel.setText("");
                     resultLabel.setText(String.valueOf(value));  // replace the leading 0
                     first_num += value;
+                    System.out.println("first num01");
                 } else {
-                    first_num += value;
                     resultLabel.setText(text + value);
+                    first_num += value;
+                    System.out.println("first num011");
                 }
-                first_num += value;
-                resultLabel.setText(text + value);
             }else if(i == 3 && got_symb){
                 if (text.equals("00") || text.equals("0")) {
+                    resultLabel.setText("");
                     resultLabel.setText(String.valueOf(value));  // replace the leading 0
                     second_num += value;
+                    System.out.println("first num02");
                 } else {
-                    second_num += value;
                     resultLabel.setText(text + value);
+                    second_num += value;
+                    System.out.println("first num022");
                 }
             }
         }
