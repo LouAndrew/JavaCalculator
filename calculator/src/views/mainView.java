@@ -370,13 +370,12 @@ public class mainView extends javax.swing.JFrame {
 
     private void equalsButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_equalsButtonActionPerformed
         String num1 = getValues()[0];
-        System.out.println(num1);
         String num2 = getValues()[1];
-        System.out.println(num2);
         String cha = getValues()[2];
-        System.out.println(cha);
         calculate(Double.parseDouble(num1),Double.parseDouble(num2),cha.charAt(0));
         resultLabel.setText(""+result);
+        first_num = ""+result;
+        second_num = "";
     }//GEN-LAST:event_equalsButtonActionPerformed
 
     private void button3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_button3ActionPerformed
