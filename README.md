@@ -9,3 +9,12 @@ This is a simple calculator i'm working on out of pure curiosity on how calculat
 
 ## Tech stack
 - Java
+
+### Road map
+
+Basic calculations
+
+- [x] addition
+- [x] subtraction
+- [x] multiplication
+- [x] division
