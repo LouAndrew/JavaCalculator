@@ -3,6 +3,8 @@ package views;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseMotionAdapter;
+import java.math.BigDecimal;
+import java.text.DecimalFormat;
 import javax.swing.JFrame;
 
 /*
@@ -167,6 +169,7 @@ public class mainView extends javax.swing.JFrame {
 
         periodButton.setFont(new java.awt.Font("Inter", 1, 19)); // NOI18N
         periodButton.setText(".");
+        periodButton.addActionListener(this::periodButtonActionPerformed);
 
         sqrRootButton.setFont(new java.awt.Font("Inter", 1, 19)); // NOI18N
         sqrRootButton.setText("√");
@@ -373,7 +376,7 @@ public class mainView extends javax.swing.JFrame {
         String num2 = getValues()[1];
         String cha = getValues()[2];
         calculate(Double.parseDouble(num1),Double.parseDouble(num2),cha.charAt(0));
-        resultLabel.setText(""+result);
+        resultLabel.setText(formatValue(BigDecimal.valueOf(result)));
         first_num = ""+result;
         second_num = "";
     }//GEN-LAST:event_equalsButtonActionPerformed
@@ -418,24 +421,26 @@ public class mainView extends javax.swing.JFrame {
         this.setExtendedState(JFrame.ICONIFIED);
     }//GEN-LAST:event_hideButtonActionPerformed
 
+    private void periodButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_periodButtonActionPerformed
+        collectKeysPressed('.');
+    }//GEN-LAST:event_periodButtonActionPerformed
+
     private String[] getValues(){
         String values[] = {first_num,second_num,""+operator};
         return values;
     }
     
+    private String formatValue(BigDecimal value) {
+        return new DecimalFormat("#,##0.##").format(value);
+    }
+    
     private void collectKeysPressed(char value){
         String text = resultLabel.getText();
-        
-        if (value == '.') {
-            if (text.contains(".")) return;              // block 1.2.3
-            resultLabel.setText(text.isEmpty() || text.equals("0") ? "0." : text + ".");
-            return;
-        }
         
         char symb[] = {'-','+','/','*'};
         
         for(char c : symb){
-            if(value == c){
+            if(value == c && first_num.length() > 0){
                 operator = value;
                 resultLabel.setText(text + value);
                 got_symb = true;
@@ -450,8 +455,11 @@ public class mainView extends javax.swing.JFrame {
                     resultLabel.setText(String.valueOf(value));  // replace the leading 0
                     first_num += value;
                 } else {
-                    resultLabel.setText(text + value);
-                    first_num += value;
+                    resultLabel.setText(
+                            String.valueOf(
+                            formatValue(BigDecimal.valueOf(Double.parseDouble(text+value))))
+                        );
+                        //first_num += value;
                 }
             }else if(i == 3 && got_symb){
                 if (text.equals("00") || text.equals("0")) {
@@ -459,7 +467,10 @@ public class mainView extends javax.swing.JFrame {
                     resultLabel.setText(String.valueOf(value));  // replace the leading 0
                     second_num += value;
                 } else {
-                    resultLabel.setText(text + value);
+                    resultLabel.setText(
+                            String.valueOf(
+                            formatValue(BigDecimal.valueOf(Double.parseDouble(text+value))))
+                        );
                     second_num += value;
                 }
             }
